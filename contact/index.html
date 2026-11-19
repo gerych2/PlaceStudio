@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты студии танца ПЛЭЙС — адрес, телефон, часы</title>
+  <meta name="description" content="Как найти студию танца ПЛЭЙС в Минске: адрес, телефон, часы работы, соцсети. Ответы на частые вопросы перед первым занятием.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../css/style.css?v=16">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="header" id="header">
+    <div class="wrap header__in">
+      <a href="../" class="logo" aria-label="ПЛЭЙС — студия танца, на главную"><img src="../logo.png" width="525" height="138" alt="ПЛЭЙС — студия танца"></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="../#styles"><i>01</i>Направления</a>
+        <a href="../#schedule"><i>02</i>Расписание</a>
+        <a href="../#trainers"><i>03</i>Тренеры</a>
+        <a href="../#prices"><i>04</i>Цены</a>
+        <a href="../contact/" aria-current="page"><i>05</i>Контакты</a>
+        <a href="../#trial" class="nav__cta">Записаться</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero">
+      <div class="frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="wrap">
+        <p class="phero__k">(06) — Контакты</p>
+        <h1 aria-label="Найди нас по музыке">
+          <span class="line" aria-hidden="true"><span>Найди нас</span></span>
+          <span class="line line--serif" aria-hidden="true"><em>по музыке</em></span>
+        </h1>
+        <p class="phero__lead">Звони, пиши в мессенджеры или просто заходи — в зале всегда кто-то танцует.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <!-- Данные — примеры, замените на реальные -->
+        <div class="cgrid reveal">
+          <div>
+            <p class="kicker">Телефон</p>
+            <a class="big" href="tel:+375290000000">+375 29 000-00-00</a>
+            <p class="note">звонки и мессенджеры</p>
+          </div>
+          <div>
+            <p class="kicker">Адрес</p>
+            <p class="big">ул. Примерная, 1</p>
+            <p class="note">Минск · 2 этаж, вход со двора</p>
+          </div>
+          <div>
+            <p class="kicker">Часы работы</p>
+            <p class="big">10:00–22:00</p>
+            <p class="note">понедельник — суббота, воскресенье выходной</p>
+          </div>
+          <div>
+            <p class="kicker">Соцсети</p>
+            <div class="socials">
+              <a href="#">Instagram</a>
+              <a href="#">Telegram</a>
+              <a href="#">TikTok</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map reveal">
+          <div>
+            <div class="map__pin" aria-hidden="true"></div>
+            <p>Здесь будет карта</p>
+            <em>подключим Яндекс или Google, когда будет точный адрес</em>
+            <a href="#" class="btn btn--ghost">Открыть в картах <b aria-hidden="true">↗</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cform" id="write">
+      <div class="wrap cform__in">
+        <div class="reveal">
+          <p class="sh__n">Написать нам</p>
+          <h2>Есть<br>вопрос? <em>Спроси</em></h2>
+          <p>Оставь телефон и вопрос — перезвоним и всё расскажем. Или сразу запишем на пробное.</p>
+        </div>
+        <form class="form reveal" id="form" novalidate data-thanks="../spasibo/">
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться">
+            <p class="err" id="err-name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+375 29 000-00-00">
+            <p class="err" id="err-phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="message">Вопрос <span style="text-transform:none;letter-spacing:0">(необязательно)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="Например: есть ли группа для взрослых с нуля?"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="website">Не заполняйте</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="check" for="agree"><input id="agree" name="agree" type="checkbox" required><span>Согласен(на) на обработку персональных данных согласно <a href="../privacy/" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
+          <p class="err" id="err-agree" role="alert"></p>
+          <button type="submit" class="btn btn--ink">Отправить <b aria-hidden="true">→</b></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="faq">
+      <div class="wrap">
+        <header class="sh reveal">
+          <p class="sh__n">FAQ</p>
+          <h2>Вопросы</h2>
+          <p class="sh__aside">перед первым <em>занятием</em></p>
+        </header>
+        <div class="faq reveal">
+          <details>
+            <summary>Нужен ли опыт?</summary>
+            <p>Нет. В расписании есть группы <em>с нуля</em> — туда приходят люди, которые никогда не танцевали. Тренер подскажет, с чего начать.</p>
+          </details>
+          <details>
+            <summary>Что взять с собой?</summary>
+            <p>Удобную одежду, в которой легко двигаться, чистую сменную обувь или носки и воду. Для heels пригодятся туфли на каблуке — но на пробное можно прийти и без них.</p>
+          </details>
+          <details>
+            <summary>Со скольки лет можно заниматься?</summary>
+            <p>Детские группы — с 7 лет. Для взрослых верхней границы <em>нет</em>.</p>
+          </details>
+          <details>
+            <summary>Как проходит пробное занятие?</summary>
+            <p>Оно бесплатное и проходит в обычной группе. Приходите за 10–15 минут: администратор покажет раздевалку и познакомит с тренером.</p>
+          </details>
+          <details>
+            <summary>Можно заморозить абонемент?</summary>
+            <p>Абонемент на 8 занятий можно заморозить один раз. Подробности уточняйте у администратора.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <p>© <span id="year">2026</span> ПЛЭЙС — студия танца</p>
+      <a class="footer__link" href="../">Главная</a>
+      <a class="footer__link" href="../privacy/">Политика конфиденциальности</a>
+      <a class="footer__link" href="#main">Наверх ↑</a>
+    </div>
+    <p class="footer__word" aria-hidden="true">плэйс</p>
+  </footer>
+
+  <script src="../js/main.js?v=6"></script>
+</body>
+</html>
