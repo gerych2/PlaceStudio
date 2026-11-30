@@ -76,26 +76,48 @@
     d.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
   }
 
-  // Вкладки расписания (стрелки на клавиатуре)
-  var tabs = [].slice.call(d.querySelectorAll('#tabs [role="tab"]'));
-  function activate(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tab.focus();
+  // Окна: информация о тренере и видео
+  var tDlg = d.getElementById('trainerDialog');
+  var vDlg = d.getElementById('videoDialog');
+  function lock(on) { root.classList.toggle('no-scroll', on); }
+  function wireDialog(dlg) {
+    if (!dlg || typeof dlg.showModal !== 'function') return false;
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('.modal__close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('close', function () { lock(false); });
+    return true;
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { activate(t); });
-    t.addEventListener('keydown', function (e) {
-      var n = null;
-      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (n) { e.preventDefault(); activate(n, true); }
+  if (wireDialog(tDlg)) {
+    var tBody = d.getElementById('tdBody');
+    tDlg.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) tDlg.close(); });
+    d.querySelectorAll('.mate__btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var art = btn.closest('.mate');
+        var info = art.querySelector('.mate__info');
+        var letter = art.querySelector('.mate__letter').textContent;
+        tBody.innerHTML = '<div class="td"><div class="td__ph" aria-hidden="true"><span>' + letter + '</span></div>' +
+          '<div class="td__txt">' + info.innerHTML +
+          '<a href="#trial" class="btn" data-close>Записаться к тренеру <b aria-hidden="true">→</b></a></div></div>';
+        tDlg.setAttribute('aria-label', info.querySelector('h3').textContent);
+        lock(true);
+        tDlg.showModal();
+      });
     });
-  });
+  }
+  if (wireDialog(vDlg)) {
+    var player = d.getElementById('vdPlayer');
+    vDlg.addEventListener('close', function () { player.pause(); player.removeAttribute('src'); player.load(); });
+    d.querySelectorAll('.vid__btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        player.src = btn.getAttribute('data-src');
+        vDlg.setAttribute('aria-label', btn.getAttribute('data-title') || 'Видео');
+        lock(true);
+        vDlg.showModal();
+        var p = player.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+  }
 
   // Форма записи (проверка; отправку на сервер подключить позже)
   var form = d.getElementById('form');

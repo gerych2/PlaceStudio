@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=26">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DanceSchool","name":"ПЛЭЙС — студия танца","description":"Студия танца: hip-hop, heels, contemporary, k-pop, jazz-funk, детские группы.","areaServed":"Гродно"}</script>
 </head>
 <body>
@@ -21,8 +21,8 @@
       <a href="./" class="logo" aria-label="ПЛЭЙС — студия танца, на главную"><img src="logo.png" width="525" height="138" alt="ПЛЭЙС — студия танца"></a>
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <a href="#styles"><i>01</i>Направления</a>
-        <a href="#schedule"><i>02</i>Расписание</a>
-        <a href="#trainers"><i>03</i>Тренеры</a>
+        <a href="#trainers"><i>02</i>Тренеры</a>
+        <a href="#videos"><i>03</i>Видео</a>
         <a href="#prices"><i>04</i>Цены</a>
         <a href="contact/"><i>05</i>Контакты</a>
         <a href="#trial" class="nav__cta">Записаться</a>
@@ -53,21 +53,11 @@
         </h1>
 
         <div class="hero__bottom">
-          <div>
-            <p class="hero__lead">Hip-hop, heels, contemporary, k-pop и детские группы. Приходи без опыта — уйдёшь с характером.</p>
-            <div class="hero__actions">
-              <a href="#trial" class="btn">Записаться бесплатно <b aria-hidden="true">→</b></a>
-              <a href="#schedule" class="link">Расписание ↘</a>
-            </div>
+          <p class="hero__lead">Hip-hop, heels, contemporary, k-pop и детские группы. Приходи без опыта — уйдёшь с характером.</p>
+          <div class="hero__actions">
+            <a href="#trial" class="btn">Записаться бесплатно <b aria-hidden="true">→</b></a>
+            <a href="#videos" class="link">Смотреть видео ↓</a>
           </div>
-          <aside class="hero__next" aria-label="Ближайшие классы">
-            <p class="kicker">Ближайшие классы</p>
-            <ul>
-              <li><time>18:00</time><b>Hip-Hop</b><span>начинающие</span></li>
-              <li><time>19:30</time><b>Heels</b><span>с нуля</span></li>
-              <li><time>21:00</time><b>Contemporary</b><span>средний</span></li>
-            </ul>
-          </aside>
         </div>
       </div>
       <a href="#manifest" class="hero__scroll" aria-label="Листать вниз"><span></span></a>
@@ -118,81 +108,123 @@
       </div>
     </section>
 
-    <!-- SCHEDULE -->
-    <section class="section section--paper" id="schedule">
+    <!-- TRAINERS -->
+    <section class="section section--paper" id="trainers">
       <div class="wrap">
         <header class="sh reveal">
           <p class="sh__n">(02)</p>
-          <h2>Расписание</h2>
-          <p class="sh__aside">найди своё <em>окно</em></p>
+          <h2>Тренеры</h2>
+          <p class="sh__aside">нажми на карточку — <em>расскажем подробнее</em></p>
         </header>
-        <div class="tabs reveal" role="tablist" aria-label="Дни недели" id="tabs">
-          <button role="tab" aria-selected="true"  aria-controls="d-mon" id="t-mon" class="tab">Пн</button>
-          <button role="tab" aria-selected="false" aria-controls="d-tue" id="t-tue" class="tab" tabindex="-1">Вт</button>
-          <button role="tab" aria-selected="false" aria-controls="d-wed" id="t-wed" class="tab" tabindex="-1">Ср</button>
-          <button role="tab" aria-selected="false" aria-controls="d-thu" id="t-thu" class="tab" tabindex="-1">Чт</button>
-          <button role="tab" aria-selected="false" aria-controls="d-fri" id="t-fri" class="tab" tabindex="-1">Пт</button>
-          <button role="tab" aria-selected="false" aria-controls="d-sat" id="t-sat" class="tab" tabindex="-1">Сб</button>
-        </div>
-
-        <!-- Время и тренеры — примеры, замените на реальные -->
-        <div class="panels">
-          <ul class="panel" role="tabpanel" id="d-mon" aria-labelledby="t-mon">
-            <li><time>18:00</time><b>Hip-Hop</b><span>начинающие · Анна</span><a href="#trial">Записаться →</a></li>
-            <li><time>19:30</time><b>Heels</b><span>с нуля · Мария</span><a href="#trial">Записаться →</a></li>
-            <li><time>21:00</time><b>Contemporary</b><span>средний · Илья</span><a href="#trial">Записаться →</a></li>
-          </ul>
-          <ul class="panel" role="tabpanel" id="d-tue" aria-labelledby="t-tue" hidden>
-            <li><time>18:30</time><b>K-Pop</b><span>с нуля · Ксения</span><a href="#trial">Записаться →</a></li>
-            <li><time>20:00</time><b>Jazz-Funk</b><span>средний · Мария</span><a href="#trial">Записаться →</a></li>
-          </ul>
-          <ul class="panel" role="tabpanel" id="d-wed" aria-labelledby="t-wed" hidden>
-            <li><time>18:00</time><b>Kids</b><span>7–11 лет · Анна</span><a href="#trial">Записаться →</a></li>
-            <li><time>19:30</time><b>Hip-Hop</b><span>средний · Дмитрий</span><a href="#trial">Записаться →</a></li>
-            <li><time>21:00</time><b>Heels</b><span>средний · Мария</span><a href="#trial">Записаться →</a></li>
-          </ul>
-          <ul class="panel" role="tabpanel" id="d-thu" aria-labelledby="t-thu" hidden>
-            <li><time>18:30</time><b>K-Pop</b><span>средний · Ксения</span><a href="#trial">Записаться →</a></li>
-            <li><time>20:00</time><b>Contemporary</b><span>с нуля · Илья</span><a href="#trial">Записаться →</a></li>
-          </ul>
-          <ul class="panel" role="tabpanel" id="d-fri" aria-labelledby="t-fri" hidden>
-            <li><time>18:00</time><b>Jazz-Funk</b><span>с нуля · Мария</span><a href="#trial">Записаться →</a></li>
-            <li><time>19:30</time><b>Hip-Hop</b><span>open level · Дмитрий</span><a href="#trial">Записаться →</a></li>
-          </ul>
-          <ul class="panel" role="tabpanel" id="d-sat" aria-labelledby="t-sat" hidden>
-            <li><time>12:00</time><b>Kids</b><span>7–11 лет · Анна</span><a href="#trial">Записаться →</a></li>
-            <li><time>14:00</time><b>Heels</b><span>open level · Мария</span><a href="#trial">Записаться →</a></li>
-            <li><time>16:00</time><b>Мастер-класс</b><span>приглашённый хореограф</span><a href="#trial">Записаться →</a></li>
-          </ul>
+        <!-- Имена и тексты — примеры, замените на реальные -->
+        <div class="crew">
+          <article class="mate reveal">
+            <button type="button" class="mate__btn" aria-haspopup="dialog">
+              <span class="mate__ph" aria-hidden="true"><span class="mate__letter">А</span><span class="mate__more">Подробнее <b>+</b></span></span>
+              <span class="mate__name"><i>01</i>Анна</span>
+              <span class="mate__role">Hip-Hop · Kids</span>
+              <span class="visually-hidden">— открыть информацию о тренере</span>
+            </button>
+            <div class="mate__info" hidden>
+              <p class="kicker">Hip-Hop · Kids</p>
+              <h3>Анна</h3>
+              <p>Ведёт hip-hop и детские группы. Объясняет просто, шутит и не даёт скучать — рядом с ней быстро забываешь про стеснение.</p>
+              <ul class="td__list">
+                <li><b>Направления</b>Hip-Hop, Kids</li>
+                <li><b>Подходит</b>новичкам и тем, кто возвращается в танец</li>
+                <li><b>На занятии</b>разминка, база, связка, свободный танец</li>
+              </ul>
+            </div>
+          </article>
+          <article class="mate reveal">
+            <button type="button" class="mate__btn" aria-haspopup="dialog">
+              <span class="mate__ph" aria-hidden="true"><span class="mate__letter">М</span><span class="mate__more">Подробнее <b>+</b></span></span>
+              <span class="mate__name"><i>02</i>Мария</span>
+              <span class="mate__role">Heels · Jazz-Funk</span>
+              <span class="visually-hidden">— открыть информацию о тренере</span>
+            </button>
+            <div class="mate__info" hidden>
+              <p class="kicker">Heels · Jazz-Funk</p>
+              <h3>Мария</h3>
+              <p>Учит двигаться уверенно и красиво — на каблуках и без них. Её классы — про характер, пластику и сценический образ.</p>
+              <ul class="td__list">
+                <li><b>Направления</b>Heels, Jazz-Funk</li>
+                <li><b>Подходит</b>с нуля и продолжающим</li>
+                <li><b>На занятии</b>разогрев, техника, хореография, образ</li>
+              </ul>
+            </div>
+          </article>
+          <article class="mate reveal">
+            <button type="button" class="mate__btn" aria-haspopup="dialog">
+              <span class="mate__ph" aria-hidden="true"><span class="mate__letter">И</span><span class="mate__more">Подробнее <b>+</b></span></span>
+              <span class="mate__name"><i>03</i>Илья</span>
+              <span class="mate__role">Contemporary</span>
+              <span class="visually-hidden">— открыть информацию о тренере</span>
+            </button>
+            <div class="mate__info" hidden>
+              <p class="kicker">Contemporary</p>
+              <h3>Илья</h3>
+              <p>Работает с дыханием, весом тела и эмоцией. Contemporary у Ильи — это не «красивые движения», а способ рассказать историю.</p>
+              <ul class="td__list">
+                <li><b>Направления</b>Contemporary</li>
+                <li><b>Подходит</b>тем, кто хочет глубже чувствовать тело</li>
+                <li><b>На занятии</b>партер, дыхание, импровизация, связка</li>
+              </ul>
+            </div>
+          </article>
+          <article class="mate reveal">
+            <button type="button" class="mate__btn" aria-haspopup="dialog">
+              <span class="mate__ph" aria-hidden="true"><span class="mate__letter">К</span><span class="mate__more">Подробнее <b>+</b></span></span>
+              <span class="mate__name"><i>04</i>Ксения</span>
+              <span class="mate__role">K-Pop</span>
+              <span class="visually-hidden">— открыть информацию о тренере</span>
+            </button>
+            <div class="mate__info" hidden>
+              <p class="kicker">K-Pop</p>
+              <h3>Ксения</h3>
+              <p>Разбирает хореографии любимых групп до мелочей — чётко, ярко и в команде. Отличный старт для тех, кто любит k-pop.</p>
+              <ul class="td__list">
+                <li><b>Направления</b>K-Pop</li>
+                <li><b>Подходит</b>подросткам и взрослым, с нуля</li>
+                <li><b>На занятии</b>разбор движений, повтор, запись видео</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- TRAINERS -->
-    <section class="section" id="trainers">
+    <!-- VIDEOS -->
+    <section class="section" id="videos">
       <div class="wrap">
         <header class="sh reveal">
           <p class="sh__n">(03)</p>
-          <h2>Тренеры</h2>
-          <p class="sh__aside">люди, ради которых <em>возвращаются</em></p>
+          <h2>Видео</h2>
+          <p class="sh__aside">студия <em>в движении</em></p>
         </header>
-        <div class="crew">
-          <article class="mate reveal">
-            <div class="mate__ph" role="img" aria-label="Фото тренера Анны — будет добавлено"><span>А</span></div>
-            <h3><i>01</i>Анна</h3><p>Hip-Hop · Kids</p>
-          </article>
-          <article class="mate reveal">
-            <div class="mate__ph" role="img" aria-label="Фото тренера Марии — будет добавлено"><span>М</span></div>
-            <h3><i>02</i>Мария</h3><p>Heels · Jazz-Funk</p>
-          </article>
-          <article class="mate reveal">
-            <div class="mate__ph" role="img" aria-label="Фото тренера Ильи — будет добавлено"><span>И</span></div>
-            <h3><i>03</i>Илья</h3><p>Contemporary</p>
-          </article>
-          <article class="mate reveal">
-            <div class="mate__ph" role="img" aria-label="Фото тренера Ксении — будет добавлено"><span>К</span></div>
-            <h3><i>04</i>Ксения</h3><p>K-Pop</p>
-          </article>
+        <!-- Пока во всех плитках одно видео (media/hero.mp4) — замените data-src и постер на реальные -->
+        <div class="vids">
+          <figure class="vid vid--big reveal">
+            <button type="button" class="vid__btn" data-src="media/hero.mp4" data-title="Отчётный концерт" aria-haspopup="dialog">
+              <img src="media/hero-poster.jpg" width="1280" height="720" alt="" loading="lazy" style="--pos:50% 40%">
+              <span class="vid__play" aria-hidden="true"></span>
+              <span class="vid__cap"><b>Отчётный концерт</b><i>Смотреть видео</i></span>
+            </button>
+          </figure>
+          <figure class="vid reveal">
+            <button type="button" class="vid__btn" data-src="media/hero.mp4" data-title="Класс Hip-Hop" aria-haspopup="dialog">
+              <img src="media/hero-poster.jpg" width="1280" height="720" alt="" loading="lazy" style="--pos:15% 50%">
+              <span class="vid__play" aria-hidden="true"></span>
+              <span class="vid__cap"><b>Класс Hip-Hop</b><i>Смотреть видео</i></span>
+            </button>
+          </figure>
+          <figure class="vid reveal">
+            <button type="button" class="vid__btn" data-src="media/hero.mp4" data-title="За кулисами" aria-haspopup="dialog">
+              <img src="media/hero-poster.jpg" width="1280" height="720" alt="" loading="lazy" style="--pos:85% 50%">
+              <span class="vid__play" aria-hidden="true"></span>
+              <span class="vid__cap"><b>За кулисами</b><i>Смотреть видео</i></span>
+            </button>
+          </figure>
         </div>
       </div>
     </section>
@@ -280,7 +312,7 @@
         <a class="bigtel reveal" href="tel:+375290000000">+375 29 000-00-00</a>
         <div class="info reveal">
           <div><p class="kicker">Адрес</p><p>г. Гродно, ул. Примерная, 1<br>2 этаж</p></div>
-          <div><p class="kicker">Всё о студии</p><p><a href="contact/">Как добраться и FAQ →</a></p></div>
+          <div><p class="kicker">Как добраться и частые вопросы</p><a href="contact/" class="btn btn--lg">Как добраться и FAQ <b aria-hidden="true">→</b></a></div>
         </div>
       </div>
     </section>
@@ -291,11 +323,21 @@
       <p>© <span id="year">2026</span> ПЛЭЙС — студия танца</p>
       <a class="footer__link" href="contact/">Контакты</a>
       <a class="footer__link" href="privacy/">Политика конфиденциальности</a>
+      <a class="footer__link" href="terms/">Пользовательское соглашение</a>
       <a class="footer__link" href="#top">Наверх ↑</a>
     </div>
     <p class="footer__word" aria-hidden="true">плэйс</p>
   </footer>
 
-  <script src="js/main.js?v=6"></script>
+  <dialog class="modal" id="trainerDialog">
+    <button type="button" class="modal__close" aria-label="Закрыть">×</button>
+    <div id="tdBody"></div>
+  </dialog>
+  <dialog class="modal modal--video" id="videoDialog">
+    <button type="button" class="modal__close" aria-label="Закрыть видео">×</button>
+    <video id="vdPlayer" controls playsinline preload="none"></video>
+  </dialog>
+
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
