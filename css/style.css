@@ -188,6 +188,7 @@ em{font-style:normal;color:var(--accent)}
 .check a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .err{color:var(--err-dark);font-weight:700;font-size:13px;margin-top:8px}
 .err:empty{display:none}
+.err--form{margin-top:14px;font-size:14px}
 .form .btn{margin-top:24px;width:100%;justify-content:space-between;min-height:64px}
 .form .btn[disabled]{opacity:.6;cursor:progress}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

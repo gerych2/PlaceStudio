@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  // Адрес приёмника заявок (Google Apps Script, оканчивается на /exec). Пока пусто — форма только показывает «Спасибо».
+  var LEADS_URL = 'https://script.google.com/macros/s/AKfycbzZzXVDxl0RKK5ICNPQlGvDpqTik-uOxtf3OHymHfAz_xXAsagi7hBBF9gobH7iyxfn/exec';
+  var pageLoadedAt = Date.now();
   var d = document, root = d.documentElement;
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,7 +122,7 @@
     });
   }
 
-  // Форма записи (проверка; отправку на сервер подключить позже)
+  // Форма записи: проверка и отправка в Google Таблицу
   var form = d.getElementById('form');
   if (!form) return;
   var name = d.getElementById('name');
@@ -140,10 +143,45 @@
     var hp = d.getElementById('website');
     if (hp && hp.value) return; // бот заполнил поле-ловушку
     var btn = form.querySelector('button[type="submit"]');
+    var btnHtml = btn.innerHTML;
+    var errBox = form.querySelector('.err--form');
+    if (!errBox) {
+      errBox = d.createElement('p');
+      errBox.className = 'err err--form';
+      errBox.setAttribute('role', 'alert');
+      btn.parentNode.insertBefore(errBox, btn.nextSibling);
+    }
+    errBox.textContent = '';
     btn.disabled = true;
-    // TODO: отправить данные (Telegram-бот / email / CRM) и переходить только после успешного ответа
-    try { sessionStorage.setItem('pd_name', name.value.trim().slice(0, 40)); } catch (err) {}
-    window.location.href = form.getAttribute('data-thanks') || 'spasibo/';
+    btn.textContent = 'Отправляем…';
+
+    function done() {
+      try { sessionStorage.setItem('pd_name', name.value.trim().slice(0, 40)); } catch (err) {}
+      window.location.href = form.getAttribute('data-thanks') || 'spasibo/';
+    }
+    function fail() {
+      btn.disabled = false;
+      btn.innerHTML = btnHtml;
+      errBox.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.';
+    }
+
+    if (!LEADS_URL) { done(); return; } // приёмник ещё не подключён
+
+    var dir = d.getElementById('direction');
+    var msg = d.getElementById('message');
+    var body = new URLSearchParams();
+    body.set('name', name.value.trim());
+    body.set('phone', phone.value.trim());
+    body.set('direction', dir ? dir.value : '');
+    body.set('message', msg ? msg.value.trim() : '');
+    body.set('page', window.location.pathname.replace(/\/+$/, '').split('/').pop() || 'главная');
+    body.set('website', hp ? hp.value : '');
+    body.set('t', String(Date.now() - pageLoadedAt));
+
+    fetch(LEADS_URL, { method: 'POST', body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { if (res && res.ok) done(); else fail(); })
+      .catch(fail);
   });
 })();
 
