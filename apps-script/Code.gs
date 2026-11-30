@@ -15,20 +15,24 @@
 
 var SHEET_NAME = 'Заявки';
 var STATUSES = ['Новая', 'Перезвонили', 'Записан', 'Отказ'];
-var MAX_PER_MINUTE = 20;   // защита от потока спама
+var HEADERS = ['Дата', 'Имя', 'Телефон', 'Направление', 'Вопрос', 'Страница', 'Статус', 'Согласие'];
+var MAX_PER_MINUTE = 60;   // общий предел заявок в минуту (Apps Script не видит IP отправителя)
 var MIN_FILL_MS = 1500;    // быстрее — это бот, а не человек
+var DEDUPE_SECONDS = 600;  // одинаковый телефон повторно в течение 10 минут не пишем
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(['Дата', 'Имя', 'Телефон', 'Направление', 'Вопрос', 'Страница', 'Статус']);
-    sh.getRange(1, 1, 1, 7).setFontWeight('bold').setBackground('#f4a6c6');
-    sh.setFrozenRows(1);
-    sh.setColumnWidths(1, 1, 140); sh.setColumnWidths(2, 1, 160); sh.setColumnWidths(3, 1, 150);
-    sh.setColumnWidths(4, 1, 140); sh.setColumnWidths(5, 1, 320); sh.setColumnWidths(6, 1, 140);
-    sh.setColumnWidths(7, 1, 130);
+  if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
+  // дописываем недостающие заголовки (например, «Согласие» в старых таблицах)
+  for (var i = 0; i < HEADERS.length; i++) {
+    if (sh.getRange(1, i + 1).getValue() === '') sh.getRange(1, i + 1).setValue(HEADERS[i]);
   }
+  sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#f4a6c6');
+  sh.setFrozenRows(1);
+  var widths = [140, 160, 150, 140, 320, 120, 130, 190];
+  for (var w = 0; w < widths.length; w++) sh.setColumnWidth(w + 1, widths[w]);
+  if (sh.getMaxRows() < 2000) sh.insertRowsAfter(sh.getMaxRows(), 2000 - sh.getMaxRows());
   var rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build();
   sh.getRange(2, 7, sh.getMaxRows() - 1, 1).setDataValidation(rule);
 }
@@ -40,13 +44,16 @@ function doGet() {
 function doPost(e) {
   var p = (e && e.parameter) || {};
 
-  // ловушка для ботов и слишком быстрая отправка: делаем вид, что всё хорошо
-  if (p.website) return out_({ ok: true });
-  if (Number(p.t) && Number(p.t) < MIN_FILL_MS) return out_({ ok: true });
+  // ловушка для ботов (website — прежнее имя поля, оставлено для старых копий страницы)
+  if (p.website || p.hp_extra) return out_({ ok: true });
+  // время заполнения формы: нет значения или слишком быстро — бот; делаем вид, что всё хорошо
+  var t = Number(p.t);
+  if (!(t >= MIN_FILL_MS)) return out_({ ok: true });
 
   var name = clean_(p.name, 80);
   var phone = clean_(p.phone, 30);
-  if (name.length < 2 || phone.replace(/\D/g, '').length < 9) {
+  var digits = phone.replace(/\D/g, '');
+  if (name.length < 2 || digits.length < 9 || digits.length > 15) {
     return out_({ ok: false, error: 'invalid' });
   }
 
@@ -54,17 +61,23 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     var cache = CacheService.getScriptCache();
+
+    // повтор той же заявки (двойной клик, повторная отправка) — не дублируем
+    var dupKey = 'p' + digits;
+    if (cache.get(dupKey)) return out_({ ok: true });
+
     var key = 'n' + Math.floor(Date.now() / 60000);
     var n = Number(cache.get(key) || 0);
     if (n >= MAX_PER_MINUTE) return out_({ ok: false, error: 'busy' });
     cache.put(key, String(n + 1), 120);
+    cache.put(dupKey, '1', DEDUPE_SECONDS);
 
     var ss = SpreadsheetApp.getActive();
     var sh = ss.getSheetByName(SHEET_NAME);
     if (!sh) { setup(); sh = ss.getSheetByName(SHEET_NAME); }
 
     var when = Utilities.formatDate(new Date(), 'Europe/Minsk', 'dd.MM.yyyy HH:mm');
-    sh.appendRow([when, name, phone, clean_(p.direction, 40), clean_(p.message, 500), clean_(p.page, 60), 'Новая']);
+    sh.appendRow([when, name, phone, clean_(p.direction, 40), clean_(p.message, 500), clean_(p.page, 60), 'Новая', clean_(p.consent, 60)]);
     return out_({ ok: true });
   } finally {
     lock.releaseLock();

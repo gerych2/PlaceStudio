@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script>document.write('<base href="' + (location.pathname.indexOf('/PlaceStudio/') === 0 ? '/PlaceStudio/' : '/') + '">')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Страница не найдена — ПЛЭЙС</title>
   <meta name="robots" content="noindex">
@@ -9,22 +10,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/PlaceStudio/logo.png">
-  <link rel="stylesheet" href="/PlaceStudio/css/style.css?v=27">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=28">
 </head>
 <body>
-  <a class="skip" href="#main">Перейти к содержимому</a>
+  <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');m.setAttribute('tabindex','-1');m.focus();">Перейти к содержимому</a>
 
   <header class="header" id="header">
     <div class="wrap header__in">
-      <a href="/PlaceStudio/" class="logo" aria-label="ПЛЭЙС — студия танца, на главную"><img src="/PlaceStudio/logo.png" width="525" height="138" alt="ПЛЭЙС — студия танца"></a>
+      <a href="./" class="logo" aria-label="ПЛЭЙС — студия танца, на главную"><img src="logo.png" width="525" height="138" alt="ПЛЭЙС — студия танца"></a>
       <nav class="nav" id="nav" aria-label="Основная навигация">
-        <a href="/PlaceStudio/#styles"><i>01</i>Направления</a>
-        <a href="/PlaceStudio/#trainers"><i>02</i>Тренеры</a>
-        <a href="/PlaceStudio/#videos"><i>03</i>Видео</a>
-        <a href="/PlaceStudio/#prices"><i>04</i>Цены</a>
-        <a href="/PlaceStudio/contact/"><i>05</i>Контакты</a>
-        <a href="/PlaceStudio/#trial" class="nav__cta">Записаться</a>
+        <a href="#styles"><i>01</i>Направления</a>
+        <a href="#trainers"><i>02</i>Тренеры</a>
+        <a href="#videos"><i>03</i>Видео</a>
+        <a href="#prices"><i>04</i>Цены</a>
+        <a href="contact/"><i>05</i>Контакты</a>
+        <a href="#trial" class="nav__cta">Записаться</a>
       </nav>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
@@ -42,12 +45,12 @@
       </h1>
       <p>Такой страницы нет — возможно, ссылка устарела. Вернись на танцпол, там интереснее.</p>
       <div class="lost__actions">
-        <a href="/PlaceStudio/" class="btn">На главную <b aria-hidden="true">→</b></a>
-        <a href="/PlaceStudio/contact/" class="link">Контакты</a>
+        <a href="./" class="btn">На главную <b aria-hidden="true">→</b></a>
+        <a href="contact/" class="link">Контакты</a>
       </div>
     </div>
   </main>
 
-  <script src="/PlaceStudio/js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 </html>

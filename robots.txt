@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /spasibo/
+
+Sitemap: https://gerych2.github.io/PlaceStudio/sitemap.xml

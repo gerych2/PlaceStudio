@@ -24,8 +24,9 @@
   // Шапка становится плотной после первого экрана
   var header = d.getElementById('header');
   var ticking = false;
+  var keepSolid = header.classList.contains('is-solid'); // страницы документов: шапка всегда плотная
   function onScroll() {
-    header.classList.toggle('is-solid', window.scrollY > 40);
+    header.classList.toggle('is-solid', window.scrollY > 40 || keepSolid);
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -37,6 +38,7 @@
   var burger = d.getElementById('burger');
   var nav = d.getElementById('nav');
   function setMenu(open) {
+    root.classList.toggle('no-scroll', open);
     nav.classList.toggle('open', open);
     header.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -47,6 +49,9 @@
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  d.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
 
   // Появление при прокрутке (каскадом)
   var items = [].slice.call(d.querySelectorAll('.reveal'));
@@ -71,13 +76,25 @@
         var el = en.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
         (function tick(t) {
           var p = Math.min((t - t0) / dur, 1);
-          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4)));
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))) + (el.getAttribute('data-suffix') || '');
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
       });
     }, { threshold: 0.6 });
     d.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
   }
+
+  // Клик по направлению или тренеру подставляет направление в форму записи
+  var dirSelect = d.getElementById('direction');
+  function pickDirection(v) {
+    if (!dirSelect || !v) return;
+    for (var i = 0; i < dirSelect.options.length; i++) {
+      if (dirSelect.options[i].text === v) { dirSelect.selectedIndex = i; break; }
+    }
+  }
+  d.querySelectorAll('a[data-dir]').forEach(function (a) {
+    a.addEventListener('click', function () { pickDirection(a.getAttribute('data-dir')); });
+  });
 
   // Окна: информация о тренере и видео
   var tDlg = d.getElementById('trainerDialog');
@@ -92,7 +109,10 @@
   }
   if (wireDialog(tDlg)) {
     var tBody = d.getElementById('tdBody');
-    tDlg.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) tDlg.close(); });
+    tDlg.addEventListener('click', function (e) {
+      var cl = e.target.closest('[data-close]');
+      if (cl) { pickDirection(cl.getAttribute('data-dir')); tDlg.close(); }
+    });
     d.querySelectorAll('.mate__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var art = btn.closest('.mate');
@@ -100,7 +120,7 @@
         var letter = art.querySelector('.mate__letter').textContent;
         tBody.innerHTML = '<div class="td"><div class="td__ph" aria-hidden="true"><span>' + letter + '</span></div>' +
           '<div class="td__txt">' + info.innerHTML +
-          '<a href="#trial" class="btn" data-close>Записаться к тренеру <b aria-hidden="true">→</b></a></div></div>';
+          '<a href="#trial" class="btn" data-close data-dir="' + (info.getAttribute('data-dir') || '') + '">Записаться к тренеру <b aria-hidden="true">→</b></a></div></div>';
         tDlg.setAttribute('aria-label', info.querySelector('h3').textContent);
         lock(true);
         tDlg.showModal();
@@ -137,10 +157,11 @@
     var first = null;
     setErr(name, 'err-name', ''); setErr(phone, 'err-phone', ''); setErr(agree, 'err-agree', '');
     if (name.value.trim().length < 2) { setErr(name, 'err-name', 'Укажите имя — минимум 2 буквы.'); first = first || name; }
-    if (phone.value.replace(/\D/g, '').length < 9) { setErr(phone, 'err-phone', 'Введите телефон полностью, например +375 29 000-00-00.'); first = first || phone; }
+    var digits = phone.value.replace(/\D/g, '');
+    if (digits.length < 9 || digits.length > 15) { setErr(phone, 'err-phone', 'Введите телефон полностью, например +375 29 000-00-00.'); first = first || phone; }
     if (!agree.checked) { setErr(agree, 'err-agree', 'Нужно согласие на обработку данных.'); first = first || agree; }
     if (first) { first.focus(); return; }
-    var hp = d.getElementById('website');
+    var hp = d.getElementById('hp_extra');
     if (hp && hp.value) return; // бот заполнил поле-ловушку
     var btn = form.querySelector('button[type="submit"]');
     var btnHtml = btn.innerHTML;
@@ -159,10 +180,10 @@
       try { sessionStorage.setItem('pd_name', name.value.trim().slice(0, 40)); } catch (err) {}
       window.location.href = form.getAttribute('data-thanks') || 'spasibo/';
     }
-    function fail() {
+    function fail(msg) {
       btn.disabled = false;
       btn.innerHTML = btnHtml;
-      errBox.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.';
+      errBox.textContent = msg || 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.';
     }
 
     if (!LEADS_URL) { done(); return; } // приёмник ещё не подключён
@@ -174,14 +195,21 @@
     body.set('phone', phone.value.trim());
     body.set('direction', dir ? dir.value : '');
     body.set('message', msg ? msg.value.trim() : '');
-    body.set('page', window.location.pathname.replace(/\/+$/, '').split('/').pop() || 'главная');
-    body.set('website', hp ? hp.value : '');
+    body.set('page', /\/contact\/?$/.test(window.location.pathname) ? 'контакты' : 'главная');
+    body.set('hp_extra', hp ? hp.value : '');
+    body.set('consent', 'политика от 30.11.2026');
     body.set('t', String(Date.now() - pageLoadedAt));
 
-    fetch(LEADS_URL, { method: 'POST', body: body })
-      .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.ok) done(); else fail(); })
-      .catch(fail);
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); else fail(); }, 12000);
+    fetch(LEADS_URL, { method: 'POST', body: body, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (res) {
+        clearTimeout(timer);
+        if (res && res.ok) done();
+        else fail(res && res.error === 'busy' ? 'Сейчас много заявок. Попробуйте через минуту или позвоните нам.' : '');
+      })
+      .catch(function () { clearTimeout(timer); fail(); });
   });
 })();
 
