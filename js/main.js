@@ -42,8 +42,11 @@
     nav.classList.toggle('open', open);
     header.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.textContent = open ? 'Закрыть' : 'Меню';
   }
+  // на широком экране меню не нужно — закрываем, чтобы не осталась заблокированной прокрутка
+  var wide = window.matchMedia('(min-width: 861px)');
+  if (wide.addEventListener) wide.addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   burger.addEventListener('click', function () {
     setMenu(burger.getAttribute('aria-expanded') !== 'true');
   });

@@ -59,11 +59,8 @@ em{font-style:normal;color:var(--accent)}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--accent)}
 .nav .nav__cta{padding:12px 18px;background:var(--accent);color:var(--ink);font:800 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase}
 .nav .nav__cta:hover{background:var(--text);color:var(--ink)}
-.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;position:relative}
-.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--text);transition:transform .35s var(--ease),left .35s var(--ease)}
-.burger span:first-child{top:19px}.burger span:last-child{top:27px;left:20px}
-.burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{left:12px;transform:translateY(-4px) rotate(-45deg)}
+.burger{display:none;min-width:64px;min-height:48px;padding:0;border:0;background:none;color:var(--text);font:600 16px/1 var(--f-body);text-align:right;cursor:pointer;touch-action:manipulation;transition:color .25s}
+.burger:hover,.burger[aria-expanded="true"]{color:var(--accent)}
 
 /* Янтарные скобки как в логотипе */
 .frame{position:absolute;inset:calc(var(--header) + 8px) 20px 20px;pointer-events:none}
@@ -378,14 +375,18 @@ html.no-scroll{overflow:hidden}
 }
 @media (max-width:860px){
   :root{--header:68px}
-  .burger{display:block}
-  .nav{position:fixed;inset:var(--header) 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);padding:8px 20px 28px;border-bottom:1px solid var(--line);
-    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .5s var(--ease),visibility 0s .5s}
-  .nav.open{clip-path:inset(0);visibility:visible;transition:clip-path .5s var(--ease)}
-  .nav a{padding:18px 0;font:800 24px var(--f-head);text-transform:uppercase;border-bottom:1px solid var(--line)}
-  .nav a i{display:inline;font-size:11px}
-  .nav .nav__cta{margin-top:20px;justify-content:center;padding:20px;font-size:14px;border:0}
-  .header.menu-open{background:var(--ink)}
+  .burger{display:block;position:relative;z-index:2}
+  .logo{position:relative;z-index:2}
+  .nav{position:fixed;inset:0;flex-direction:column;align-items:flex-start;gap:6px;padding:calc(var(--header) + 12px) 24px 32px;background:var(--ink);overflow-y:auto;overscroll-behavior:contain;
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .nav.open{opacity:1;visibility:visible;transition:opacity .3s}
+  .nav a:first-child{margin-top:auto}
+  .nav a:last-child{margin-bottom:auto}
+  .nav a{padding:7px 0;font:800 clamp(24px,8.4vw,44px)/1.1 var(--f-head);text-transform:uppercase;letter-spacing:-.02em}
+  .nav a i{display:none}
+  .nav .nav__cta{margin-top:22px;padding:18px 26px;font-size:14px;letter-spacing:.06em}
+  /* backdrop-filter у шапки «запирал» бы меню внутри неё */
+  .header.menu-open{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
   .hero__bar,.phero__k{padding-left:20px}
   .frame{inset:calc(var(--header) + 6px) 10px 12px}
   .frame span{width:28px;height:28px}
