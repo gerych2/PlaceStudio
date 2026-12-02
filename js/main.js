@@ -76,7 +76,7 @@
         var el = en.target, to = +el.dataset.count, t0 = performance.now(), dur = 1400;
         (function tick(t) {
           var p = Math.min((t - t0) / dur, 1);
-          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))) + (el.getAttribute('data-suffix') || '');
+          el.textContent = (el.getAttribute('data-prefix') || '') + Math.round(to * (1 - Math.pow(1 - p, 4))) + (el.getAttribute('data-suffix') || '');
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
       });
@@ -117,10 +117,17 @@
       btn.addEventListener('click', function () {
         var art = btn.closest('.mate');
         var info = art.querySelector('.mate__info');
-        var letter = art.querySelector('.mate__letter').textContent;
-        tBody.innerHTML = '<div class="td"><div class="td__ph" aria-hidden="true"><span>' + letter + '</span></div>' +
+        var pic = art.querySelector('.mate__pic');
+        var phHtml = pic
+          ? pic.outerHTML
+              .replace('loading="lazy"', 'loading="eager"')
+              .replace('(max-width: 1100px) 46vw, 315px', '(max-width: 700px) 95vw, 280px')
+          : '';
+        var dirAttr = info.getAttribute('data-dir') || '';
+        var ctaLabel = dirAttr ? 'Записаться к тренеру' : 'Записаться на пробное';
+        tBody.innerHTML = '<div class="td"><div class="td__ph" aria-hidden="true">' + phHtml + '</div>' +
           '<div class="td__txt">' + info.innerHTML +
-          '<a href="#trial" class="btn" data-close data-dir="' + (info.getAttribute('data-dir') || '') + '">Записаться к тренеру <b aria-hidden="true">→</b></a></div></div>';
+          '<a href="#trial" class="btn" data-close data-dir="' + dirAttr + '">' + ctaLabel + ' <b aria-hidden="true">→</b></a></div></div>';
         tDlg.setAttribute('aria-label', info.querySelector('h3').textContent);
         lock(true);
         tDlg.showModal();
@@ -129,9 +136,11 @@
   }
   if (wireDialog(vDlg)) {
     var player = d.getElementById('vdPlayer');
-    vDlg.addEventListener('close', function () { player.pause(); player.removeAttribute('src'); player.load(); });
+    vDlg.addEventListener('close', function () { player.pause(); player.removeAttribute('src'); player.removeAttribute('poster'); player.load(); });
     d.querySelectorAll('.vid__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var poster = btn.getAttribute('data-poster');
+        if (poster) player.poster = poster; else player.removeAttribute('poster');
         player.src = btn.getAttribute('data-src');
         vDlg.setAttribute('aria-label', btn.getAttribute('data-title') || 'Видео');
         lock(true);
