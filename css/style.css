@@ -444,6 +444,25 @@ html.no-scroll{overflow:hidden}
   .vid__play{width:64px;height:64px;margin:-32px 0 0 -32px}
   .btn--lg{padding:0 20px;font-size:13px}
 }
+/* SEO: ключевая строка в заголовке, ссылки в подвале, страницы направлений */
+.hero__title .hero__kw{display:block;margin-bottom:20px;padding-left:24px;font:600 12px/1.4 var(--f-body);letter-spacing:.16em;color:#e2ded6}
+.footer__dirs{display:flex;flex-wrap:wrap;gap:0 28px;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-left:24px;font:600 12px/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{display:inline-block;padding:10px 0;color:var(--accent)}
+.phero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+.prose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.prose h2{margin:40px 0 16px;font-size:clamp(20px,2.2vw,30px);line-height:1.15;text-transform:uppercase}
+.prose h2:first-child{margin-top:0}
+.prose p{margin-top:12px;font-size:17px;color:#d6d2ca}
+.prose li{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;color:#d6d2ca}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){
+  .prose{grid-template-columns:minmax(0,1fr);gap:40px}
+  .crumbs,.hero__title .hero__kw{padding-left:20px}
+}
+
+.phero.phero--dir h1{font-size:clamp(26px,8.8vw,130px)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

@@ -99,6 +99,9 @@
     a.addEventListener('click', function () { pickDirection(a.getAttribute('data-dir')); });
   });
 
+  // Переход со страницы направления: ?dir=… сразу выбирает направление в форме
+  try { pickDirection(new URLSearchParams(window.location.search).get('dir')); } catch (e) {}
+
   // Окна: информация о тренере и видео
   var tDlg = d.getElementById('trainerDialog');
   var vDlg = d.getElementById('videoDialog');
