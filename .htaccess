@@ -5,6 +5,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # www -> без www (одно основное зеркало)
+  RewriteCond %{HTTP_HOST} ^www\.placedance\.by$ [NC]
+  RewriteRule ^(.*)$ %{REQUEST_SCHEME}://placedance.by/$1 [R=301,L]
   # старые адреса -> новые
   RewriteRule ^(privacy|terms|contact|spasibo)\.html$ /$1/ [R=301,L]
   RewriteRule ^index\.html$ / [R=301,L]
@@ -29,3 +32,8 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+AddDefaultCharset UTF-8

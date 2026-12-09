@@ -203,6 +203,7 @@ em{font-style:normal;color:var(--accent)}
 .footer__in p{margin-right:auto}
 .footer__link{padding:10px 0;transition:color .25s}
 .footer__link:hover{color:var(--accent)}
+.footer__legal{padding:12px 0 4px;font-size:13px;color:var(--muted)}
 .footer__word{font:900 18.5vw/.82 var(--f-head);letter-spacing:-.05em;text-transform:uppercase;color:var(--text);text-align:center;margin:40px 0 0;padding-bottom:2vw;user-select:none;white-space:nowrap}
 
 /* ===== ВНУТРЕННИЕ СТРАНИЦЫ ===== */

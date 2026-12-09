@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /spasibo/
 
-Sitemap: https://gerych2.github.io/PlaceStudio/sitemap.xml
+Sitemap: https://placedance.by/sitemap.xml
