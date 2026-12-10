@@ -7,7 +7,7 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   # www -> без www (одно основное зеркало)
   RewriteCond %{HTTP_HOST} ^www\.placedance\.by$ [NC]
-  RewriteRule ^(.*)$ %{REQUEST_SCHEME}://placedance.by/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://placedance.by/$1 [R=301,L]
   # старые адреса -> новые
   RewriteRule ^(privacy|terms|contact|spasibo)\.html$ /$1/ [R=301,L]
   RewriteRule ^index\.html$ / [R=301,L]
