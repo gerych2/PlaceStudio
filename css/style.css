@@ -484,6 +484,13 @@ html.no-scroll{overflow:hidden}
   .rating .btn{margin-left:0;width:100%;justify-content:space-between}
 }
 
+/* Биографии в окне команды */
+.td__txt p+p{margin-top:12px}
+#trainerDialog .modal__close{position:sticky;float:right;top:12px;right:auto;margin:12px 12px -60px 0}
+.td__txt .td__facts{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}
+.td__txt .td__facts li{position:relative;padding-left:20px;line-height:1.55}
+.td__txt .td__facts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
